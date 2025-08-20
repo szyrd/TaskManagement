@@ -1,0 +1,23 @@
+<!-- Основной контейнер приложения -->
+<div class="app-container">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="sidebarCollapsed">
+    <app-sidebar></app-sidebar>
+  </aside>
+
+  <!-- Основной контент -->
+  <main class="main-content">
+    <!-- Шапка с поиском и кнопкой создания задачи -->
+    <header class="app-header">
+      <app-header></app-header>
+    </header>
+
+    <!-- Контент страницы -->
+    <div class="page-content">
+      <router-outlet />
+    </div>
+  </main>
+</div>
+
+<!-- Модальные окна -->
+<app-modal></app-modal>

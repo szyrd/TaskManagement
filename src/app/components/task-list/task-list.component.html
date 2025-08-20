@@ -1,0 +1,164 @@
+<!-- Контейнер списка задач -->
+<div class="task-list-container">
+  
+  <!-- Загрузка -->
+  <div *ngIf="loading" class="loading-state">
+    <p>Загрузка задач...</p>
+  </div>
+
+  <!-- Пустое состояние -->
+  <div *ngIf="!loading && tasks.length === 0" class="empty-state">
+    <div class="empty-icon">📝</div>
+    <h3>Нет задач</h3>
+    <p>{{ getEmptyStateMessage() }}</p>
+    <button 
+      *ngIf="canCreateTask()" 
+      class="btn btn-primary"
+      (click)="createNewTask()"
+    >
+      Создать первую задачу
+    </button>
+  </div>
+
+  <!-- Список задач -->
+  <div *ngIf="!loading && tasks.length > 0" class="tasks-grid">
+        <div 
+      *ngFor="let task of tasks; trackBy: trackByTaskId; let i = index"
+      class="task-card"
+      [class.completed]="task.status === 'completed'"
+      [class.important]="task.isImportant"
+      [class.deleted]="task.status === 'deleted'"
+      [class.dragging]="draggedTaskId === task.id"
+      [class.drag-over]="dragOverIndex === i"
+      (click)="openTaskDetails(task)"
+      (dragover)="onDragOver($event, i)"
+      (drop)="onDrop($event, i)"
+      (dragleave)="onDragLeave()"
+      [attr.data-task-index]="i"
+    >
+      
+      <!-- Чекбокс для выполнения (только для активных задач) -->
+      <div 
+        *ngIf="shouldShowCheckbox(task)" 
+        class="task-checkbox" 
+        (click)="$event.stopPropagation()"
+      >
+        <input 
+          type="checkbox" 
+          [checked]="task.status === 'completed'"
+          (change)="toggleTaskCompletion(task.id)"
+          [id]="'task-' + task.id"
+        >
+        <label [for]="'task-' + task.id"></label>
+      </div>
+      
+      <!-- Отступ для удаленных задач без чекбокса -->
+      <div 
+        *ngIf="!shouldShowCheckbox(task)" 
+        class="task-spacer"
+      ></div>
+
+      <!-- Содержимое задачи -->
+      <div class="task-content">
+        <!-- Заголовок задачи -->
+        <div class="task-header">
+          <h3 class="task-title">{{ task.title }}</h3>
+        </div>
+      </div>
+
+      <!-- Правая сторона: Tags - Date - Trash - Move -->
+      <div class="task-right">
+        <!-- 1. Теги -->
+        <div *ngIf="task.tags.length > 0" class="task-tags">
+          <span 
+            *ngFor="let tag of task.tags" 
+            class="task-tag"
+            [style.background-color]="tag.color"
+          >
+            {{ tag.name }}
+          </span>
+        </div>
+
+        <!-- 2. Дата -->
+        <div class="task-meta">
+          <span 
+            *ngIf="task.dueDate" 
+            class="due-date"
+            [class.overdue]="isOverdue(task.dueDate)"
+            [class.today]="isToday(task.dueDate)"
+          >
+            {{ formatDate(task.dueDate) }}
+          </span>
+        </div>
+
+        <!-- 3. & 4. Действия: Trash - Move -->
+        <div class="task-actions" (click)="$event.stopPropagation()">
+          <!-- Обычные действия для активных задач -->
+          <ng-container *ngIf="task.status !== 'deleted'">
+            <!-- 3. Trash icon -->
+            <button 
+              class="btn-action btn-delete" 
+              (click)="deleteTask(task.id)"
+              title="Удалить"
+            >
+              <img src="assets/icons/trash Icon.svg" alt="Delete" class="action-icon">
+            </button>
+            <!-- 4. Move icon (drag handle) -->
+            <button 
+              class="btn-action btn-move drag-handle" 
+              (mousedown)="startDrag($event, task, i)"
+              (click)="$event.stopPropagation()"
+              title="Перетащите для перемещения"
+              draggable="false"
+            >
+              <img src="assets/icons/move.svg" alt="Move" class="action-icon">
+            </button>
+          </ng-container>
+
+        <!-- Действия для удаленных задач - только восстановление -->
+        <ng-container *ngIf="task.status === 'deleted'">
+          <button 
+            class="btn-action btn-restore" 
+            (click)="restoreTask(task.id)"
+            title="Восстановить"
+          >
+            <img src="assets/icons/reload.svg" alt="Restore" class="action-icon">
+          </button>
+        </ng-container>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Пагинация -->
+  <div *ngIf="!loading && tasks.length > 0 && totalTasks > pageSize" class="pagination">
+    <button 
+      class="btn btn-secondary"
+      [disabled]="currentPage === 1"
+      (click)="changePage(currentPage - 1)"
+    >
+      Предыдущая
+    </button>
+    
+    <span class="page-info">
+      Страница {{ currentPage }} из {{ getTotalPages() }}
+    </span>
+    
+    <button 
+      class="btn btn-secondary"
+      [disabled]="currentPage === getTotalPages()"
+      (click)="changePage(currentPage + 1)"
+    >
+      Следующая
+    </button>
+  </div>
+
+  <!-- Показать больше задач -->
+  <div *ngIf="!loading && hasMoreTasks" class="load-more-section">
+    <button class="load-more-btn" (click)="loadMore()">
+      открыть еще {{ remainingTasksCount }} задач
+    </button>
+  </div>
+
+</div>

@@ -1,0 +1,69 @@
+<!-- Модальное окно -->
+<div 
+  class="modal-overlay" 
+  [class.show]="modalState.isOpen"
+  (click)="onOverlayClick($event)"
+>
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    
+    <!-- Заголовок модального окна - только для задач, не для подтверждений -->
+    <div class="modal-header" *ngIf="!isConfirmationModal()">
+              <h2 class="modal-title">Задача</h2>
+      <div class="header-actions">
+        <button class="btn-header-action" *ngIf="isTaskModal()">
+          <img src="assets/icons/star.svg" alt="Important" class="header-icon">
+        </button>
+        <button class="btn-close" (click)="closeModal()">
+          <img src="assets/icons/x.svg" alt="Close" class="close-icon">
+        </button>
+      </div>
+    </div>
+
+    <!-- Содержимое модального окна -->
+    <div class="modal-body">
+      
+      <!-- Форма создания/редактирования задачи -->
+      <div *ngIf="isTaskModal()" class="task-form">
+        <app-task-form 
+          [taskData]="modalState.config?.data"
+          [mode]="getTaskFormMode()"
+          (save)="onTaskSave($event)"
+          (cancel)="closeModal()"
+        ></app-task-form>
+      </div>
+
+      <!-- Подтверждение -->
+      <div *ngIf="isConfirmationModal()" class="confirmation-content">
+        <div class="warning-icon">
+          <img src="assets/icons/warning.svg" alt="Warning" class="icon-warning">
+        </div>
+        <h3 class="confirmation-title">Вы уверены?</h3>
+        <p class="confirmation-message">{{ modalState.config?.message || 'Вы не сможете восстановить это' }}</p>
+        <div class="confirmation-actions">
+          <button 
+            class="btn btn-confirm-delete" 
+            (click)="confirmAction()"
+          >
+            {{ modalState.config?.confirmText || 'Да, удалить' }}
+          </button>
+          <button 
+            class="btn btn-cancel" 
+            (click)="cancelAction()"
+          >
+            {{ modalState.config?.cancelText || 'Отмена' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Просмотр задачи -->
+      <div *ngIf="isViewModal()" class="task-view">
+        <app-task-view 
+          [taskData]="modalState.config?.data"
+          (edit)="onEditTask($event)"
+          (close)="closeModal()"
+        ></app-task-view>
+      </div>
+
+    </div>
+  </div>
+</div>

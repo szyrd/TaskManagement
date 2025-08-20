@@ -1,0 +1,113 @@
+<!-- Форма задачи -->
+<form class="task-form" (ngSubmit)="onSubmit()" #taskForm="ngForm">
+  
+  <!-- Название задачи -->
+  <div class="form-group">
+    <label for="taskTitle" class="form-label">Название</label>
+    <input
+      type="text"
+      id="taskTitle"
+      class="form-control"
+      placeholder="Название задачи"
+      [(ngModel)]="formData.title"
+      name="title"
+      required
+      #titleInput="ngModel"
+    >
+  </div>
+
+  <!-- Дата завершения -->
+  <div class="form-group">
+    <label for="dueDate" class="form-label">Дата завершения задачи</label>
+    <input
+      type="date"
+      id="dueDate"
+      class="form-control"
+      [(ngModel)]="formData.dueDate"
+      name="dueDate"
+      required
+      #dueDateInput="ngModel"
+    >
+  </div>
+
+  <!-- Важная задача -->
+  <div class="form-group">
+    <div class="checkbox-group">
+      <input
+        type="checkbox"
+        id="isImportant"
+        class="form-checkbox"
+        [(ngModel)]="formData.isImportant"
+        name="isImportant"
+      >
+      <label for="isImportant" class="checkbox-label">Важная задача</label>
+    </div>
+  </div>
+
+  <!-- Дата и время окончания -->
+  <div class="form-group">
+    <label for="dueTime" class="form-label">Дата и время окончания</label>
+    <div class="input-with-icon">
+      <input
+        type="time"
+        id="dueTime"
+        class="form-control"
+        [(ngModel)]="formData.dueTime"
+        name="dueTime"
+        required
+      >
+      <img src="assets/icons/calendar.svg" alt="Calendar" class="input-icon">
+    </div>
+  </div>
+
+  <!-- Описание задачи -->
+  <div class="form-group">
+    <label for="description" class="form-label">Описание задачи</label>
+    <textarea
+      id="description"
+      class="form-control"
+      placeholder="Название задачи"
+      rows="3"
+      [(ngModel)]="formData.description"
+      name="description"
+    ></textarea>
+  </div>
+
+  <!-- Теги -->
+  <div class="form-group">
+    <label class="form-label">Теги</label>
+    <div class="tags-selection">
+      <button
+        type="button"
+        *ngFor="let tag of availableTags"
+        class="tag-button"
+        [class.selected]="isTagSelected(tag.id)"
+        [style.background-color]="isTagSelected(tag.id) ? tag.color : 'transparent'"
+        [style.color]="isTagSelected(tag.id) ? 'white' : tag.color"
+        [style.border-color]="tag.color"
+        (click)="toggleTag(tag.id)"
+      >
+        {{ tag.name }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Кнопки действий -->
+  <div class="form-actions">
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="!isFormValid()"
+    >
+      {{ mode === 'create' ? 'Добавить' : 'Сохранить' }}
+    </button>
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="onCancel()"
+    >
+      {{ mode === 'create' ? 'Удалить' : 'Отмена' }}
+    </button>
+  </div>
+
+</form>

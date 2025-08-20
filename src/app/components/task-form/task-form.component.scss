@@ -1,0 +1,227 @@
+/* Форма задачи */
+.task-form {
+  padding: 1.5rem;
+  max-width: 500px;
+  width: 100%;
+  color: #D0D2D6;
+}
+
+/* Группы полей формы */
+.form-group {
+  margin-bottom: 1.5rem;
+  
+  &:last-of-type {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Метки полей */
+.form-label {
+  display: block;
+  color: #D0D2D6;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: 0.5rem;
+}
+
+/* Поля ввода */
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #283046;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: #D0D2D6;
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  transition: var(--transition-base);
+  
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  }
+  
+  &::placeholder {
+    color: var(--text-muted);
+  }
+  
+  // Специальные стили для textarea
+  &[rows] {
+    resize: vertical;
+    min-height: 80px;
+  }
+}
+
+/* Группа переключателя */
+.toggle-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.toggle-label {
+  color: var(--text-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Input with icon */
+.input-with-icon {
+  position: relative;
+  
+  .input-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+/* Checkbox group */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.form-checkbox {
+  width: 18px;
+  height: 18px;
+  background-color: #283046;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox-label {
+  color: #D0D2D6;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  margin: 0;
+}
+
+.tag-checkbox {
+  width: 16px;
+  height: 16px;
+  background-color: #283046;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.tag-text {
+  color: #D0D2D6;
+}
+
+.toggle-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--border-color);
+  border-radius: 24px;
+  transition: var(--transition-base);
+  
+  &:before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: var(--transition-base);
+  }
+}
+
+/* Выбор тегов */
+.tags-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.tag-button {
+  padding: 0.5rem 1rem;
+  border: 2px solid;
+  border-radius: 20px;
+  background-color: transparent;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: var(--transition-base);
+  
+  &:hover {
+    opacity: 0.8;
+    transform: translateY(-1px);
+  }
+  
+  &.selected {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+/* Действия формы */
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+  
+  .btn {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    font-weight: var(--font-weight-medium);
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+  
+  .btn-secondary {
+    background-color: transparent;
+    color: #7367F0;
+    border: 1px solid #7367F0;
+    
+    &:hover:not(:disabled) {
+      background-color: rgba(115, 103, 240, 0.1);
+      border-color: #7367F0;
+    }
+  }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .task-form {
+    padding: 1rem;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+    
+    .btn {
+      flex: none;
+    }
+  }
+  
+  .tags-selection {
+    gap: 0.5rem;
+  }
+  
+  .tag-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+}

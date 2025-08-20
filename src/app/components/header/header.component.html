@@ -1,0 +1,34 @@
+<!-- Поиск и заголовок в вертикальном расположении -->
+<div class="search-and-title-section">
+  <!-- Поиск задач -->
+  <div class="search-section">
+    <div class="search-input-wrapper">
+      <img src="assets/icons/search.svg" alt="Search" class="search-icon">
+      <input 
+        type="text" 
+        class="search-input"
+        placeholder="Поиск"
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()"
+      >
+      <button 
+        *ngIf="searchQuery && searchQuery.trim() !== ''"
+        class="clear-search-btn"
+        (click)="clearSearch()"
+        title="Очистить поиск"
+      >
+        <img src="assets/icons/x.svg" alt="Clear" class="clear-icon">
+      </button>
+    </div>
+  </div>
+
+  <!-- Заголовок текущей секции -->
+  <div class="page-title">
+    <h1>{{ currentPageTitle }}</h1>
+  </div>
+</div>
+
+<!-- Дополнительные действия -->
+<div class="header-actions">
+  <!-- Можно добавить дополнительные кнопки здесь -->
+</div>

@@ -1,0 +1,254 @@
+/* Контейнер хедера */
+:host {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 2rem;
+}
+
+/* Секция поиска и заголовка */
+.search-and-title-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Remove gap to connect seamlessly */
+  overflow: visible; /* Ensure content is not clipped */
+}
+
+/* Секция поиска */
+.search-section {
+  width: 100%;
+  max-width: none; /* Remove max-width to let it expand to full available width */
+  margin: 0; /* Remove all margins */
+  border-bottom: 1px solid #3B4253; /* Add border to match task cards */
+  
+  .search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 4rem; /* Fixed height to match task items */
+    
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      opacity: 0.6;
+      filter: invert(0.6);
+      pointer-events: none;
+      z-index: 1;
+    }
+    
+    .search-input {
+      width: 100%;
+      height: 100%; /* Take full height of wrapper */
+      padding: 0 1rem;
+      padding-left: 2.75rem; // Space for search icon on left
+      padding-right: 3rem;
+      background-color: #283046;
+      border: 1px solid #283046;
+      border-radius: var(--border-radius-lg);
+      color: var(--text-primary);
+      font-size: var(--font-size-base);
+      transition: var(--transition-base);
+      box-sizing: border-box; /* Include padding in height calculation */
+      
+      &:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(115, 103, 240, 0.25);
+        
+        ~ .search-icon {
+          opacity: 0.8;
+        }
+      }
+      
+      &::placeholder {
+        color: var(--text-muted);
+      }
+      
+      // Adjust padding when clear button is visible
+      &:not(:placeholder-shown) {
+        padding-right: 4.5rem;
+      }
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 2.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: 50%;
+      transition: var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      
+      .clear-icon {
+        width: 14px;
+        height: 14px;
+        opacity: 0.7;
+        filter: invert(0.7);
+      }
+      
+      &:hover {
+        background-color: var(--bg-accent);
+        color: var(--text-primary);
+        
+        .clear-icon {
+          opacity: 1;
+        }
+      }
+    }
+  }
+}
+
+/* Заголовок страницы */
+.page-title {
+  width: 100%;
+  padding: 0; /* Remove all padding for full width */
+  height: 4rem; /* Fixed height to match search box and task items */
+  display: flex; /* Use flexbox for better alignment */
+  align-items: center; /* Center text vertically */
+  border-bottom: 1px solid #3B4253; /* Add border to match task cards */
+  
+  h1 {
+    margin: 0;
+    margin-left: 1rem; /* Add left spacing to the title */
+    color: var(--text-primary); /* Clean primary text color */
+    font-size: 1.75rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2; /* Reduce line height to fit within fixed height */
+    width: 100%; /* Take full width */
+    text-align: left; /* Align text to left */
+  }
+}
+
+/* Дополнительные действия */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  :host {
+    gap: 2rem; /* Keep existing gap on tablet */
+  }
+  
+  .search-section {
+    max-width: none; /* Keep full width on tablets too */
+    
+    .search-input-wrapper {
+      height: 3.75rem; /* Consistent height on tablet */
+    }
+  }
+  
+  .page-title {
+    height: 3.75rem; /* Slightly smaller height on tablet */
+    padding: 0; /* Remove all padding for full width on tablet */
+    
+    h1 {
+      margin-left: 1rem; /* Add left spacing to the title on tablet */
+      font-size: 1.5rem;
+      color: var(--text-primary); /* Ensure visibility on tablets */
+      line-height: 1.2;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  :host {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem; /* Keep existing gap on mobile */
+  }
+  
+  .search-and-title-section {
+    order: 1;
+  }
+  
+  .search-section {
+    max-width: none; /* Maintain full width on mobile */
+    
+    .search-input-wrapper {
+      height: 3.5rem; /* Slightly smaller height on mobile */
+      
+      .search-input {
+        height: 100%;
+        padding: 0 0.75rem;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+        font-size: var(--font-size-sm);
+        box-sizing: border-box;
+        
+        &:not(:placeholder-shown) {
+          padding-right: 4rem;
+        }
+      }
+    }
+  }
+  
+  .page-title {
+    text-align: left;
+    height: 3.5rem; /* Consistent height on mobile */
+    padding: 0; /* Remove all padding for full width on mobile */
+    
+    h1 {
+      margin-left: 0.75rem; /* Add left spacing to the title on mobile */
+      font-size: 1.25rem;
+      color: var(--text-primary); /* Ensure visibility on mobile */
+      line-height: 1.2;
+    }
+  }
+  
+  .header-actions {
+    order: 2;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    height: 3.25rem; /* Consistent but smaller height on very small mobile */
+    padding: 0; /* Remove all padding for full width on small mobile */
+    
+    h1 {
+      margin-left: 0.5rem; /* Add left spacing to the title on small mobile */
+      font-size: 1.1rem;
+      color: var(--text-primary); /* Ensure visibility on small mobile */
+      line-height: 1.2;
+    }
+  }
+  
+  .search-section .search-input-wrapper {
+    .search-icon {
+      left: 0.75rem;
+      width: 14px;
+      height: 14px;
+    }
+    
+    .search-input {
+      height: 3.25rem; /* Consistent height on very small mobile */
+      padding: 0 0.5rem;
+      padding-left: 2.25rem;
+      padding-right: 2.25rem;
+      box-sizing: border-box;
+      
+      &:not(:placeholder-shown) {
+        padding-right: 3.5rem;
+      }
+    }
+  }
+}

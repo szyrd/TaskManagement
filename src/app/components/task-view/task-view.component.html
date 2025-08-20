@@ -1,0 +1,63 @@
+<!-- Просмотр задачи -->
+<div class="task-view" *ngIf="taskData">
+  
+  <!-- Заголовок -->
+  <div class="task-view-header">
+    <h2 class="task-title">{{ taskData.title }}</h2>
+    <div class="task-badges">
+      <span *ngIf="taskData.isImportant" class="badge badge-important">⭐ Важная</span>
+      <span class="badge badge-priority" [class]="'badge-' + taskData.priority">
+        {{ getPriorityLabel(taskData.priority) }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Описание -->
+  <div *ngIf="taskData.description" class="task-description">
+    <h3 class="section-title">Описание</h3>
+    <p class="description-text">{{ taskData.description }}</p>
+  </div>
+
+  <!-- Информация о задаче -->
+  <div class="task-info">
+    <div class="info-item">
+      <strong>Дата завершения:</strong>
+      <span>{{ formatDate(taskData.dueDate!) }}</span>
+    </div>
+    <div class="info-item">
+      <strong>Статус:</strong>
+      <span [class]="'status-' + taskData.status">
+        {{ taskData.status === 'completed' ? 'Выполнена' : 'В работе' }}
+      </span>
+    </div>
+    <div class="info-item" *ngIf="taskData.createdAt">
+      <strong>Дата создания:</strong>
+      <span>{{ formatDate(taskData.createdAt) }}</span>
+    </div>
+  </div>
+
+  <!-- Теги -->
+  <div *ngIf="taskData.tags.length > 0" class="task-tags-section">
+    <h3 class="section-title">Теги</h3>
+    <div class="task-tags">
+      <span 
+        *ngFor="let tag of taskData.tags"
+        class="task-tag"
+        [style.background-color]="tag.color"
+      >
+        {{ tag.name }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Действия -->
+  <div class="task-view-actions">
+    <button class="btn btn-primary" (click)="onEdit()">
+      Редактировать
+    </button>
+    <button class="btn btn-secondary" (click)="onClose()">
+      Закрыть
+    </button>
+  </div>
+
+</div>

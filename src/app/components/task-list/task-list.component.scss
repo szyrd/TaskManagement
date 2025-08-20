@@ -1,0 +1,554 @@
+/* Контейнер списка задач */
+.task-list-container {
+  width: 100%;
+  margin: 0;
+  padding: 0; /* Remove any internal padding that could create space */
+  background-color: #283046;
+  border-radius: 0; /* Remove border radius to connect seamlessly with header */
+  overflow: hidden;
+}
+
+/* Состояние загрузки */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+/* Пустое состояние */
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-secondary);
+  
+  .empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+  }
+  
+  h3 {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 0.5rem;
+  }
+  
+  p {
+    font-size: var(--font-size-lg);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+}
+
+/* Список задач */
+.tasks-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Карточка задачи */
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 4rem; /* Fixed height to match search box and title */
+  padding: 0 1rem; /* Reduce horizontal padding for fuller width */
+  background-color: #283046;
+  border-bottom: 1px solid #3B4253;
+  transition: var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box; /* Include padding in height calculation */
+  
+  &:hover {
+    background-color: #31394C;
+    
+    .task-actions {
+      opacity: 1;
+    }
+  }
+  
+  &:last-child {
+    border-bottom: none;
+  }
+  
+  &.completed {
+    opacity: 0.7;
+    
+    .task-title {
+      text-decoration: line-through;
+    }
+  }
+  
+  &.important {
+    background-color: #283046;
+    border-left: 3px solid rgba(255, 193, 7, 0.8);
+  }
+  
+  &.deleted {
+    opacity: 0.6;
+    background-color: #283046;
+    
+    .task-title {
+      color: var(--text-muted);
+    }
+  }
+  
+  // Drag states
+  &.dragging {
+    opacity: 0.8;
+    background-color: rgba(13, 110, 253, 0.1);
+    border: 2px solid rgba(13, 110, 253, 0.3);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transform-origin: center;
+    z-index: 1000;
+  }
+  
+  &.drag-over {
+    border-top: 3px solid var(--primary);
+    background-color: rgba(13, 110, 253, 0.05);
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: var(--primary);
+      border-radius: 1px;
+    }
+  }
+}
+
+/* Чекбокс задачи */
+.task-checkbox {
+  flex-shrink: 0;
+  
+  input[type="checkbox"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 3px;
+    background-color: transparent;
+    cursor: pointer;
+    transition: var(--transition-base);
+    position: relative;
+    
+    &:checked {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      
+      &::after {
+        content: '✓';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 11px;
+        font-weight: bold;
+      }
+    }
+    
+    &:hover {
+      border-color: var(--border-hover);
+    }
+  }
+  
+  label {
+    cursor: pointer;
+  }
+}
+
+/* Отступ для задач без чекбокса */
+.task-spacer {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* Содержимое задачи */
+.task-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Заголовок задачи */
+.task-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  .task-title {
+    color: var(--text-secondary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    margin: 0;
+    line-height: 1.4;
+    word-break: break-word;
+    flex: 1;
+  }
+}
+
+/* Правая сторона задачи - теги, дата и действия */
+.task-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  
+  .task-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    
+    .due-date {
+      font-size: 0.8rem;
+      color: #676D7D;
+      white-space: nowrap;
+      
+      &.overdue {
+        color: var(--danger);
+        font-weight: var(--font-weight-medium);
+      }
+      
+      &.today {
+        color: var(--warning);
+        font-weight: var(--font-weight-medium);
+      }
+    }
+  }
+}
+
+/* Теги задачи */
+.task-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  
+  .task-tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    color: white;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+    white-space: nowrap;
+  }
+}
+
+/* Мета информация (дата и время) */
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+  margin-left: auto;
+  
+  .due-date {
+    color: #676D7D;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    white-space: nowrap;
+    
+    &.today {
+      color: var(--info);
+    }
+    
+    &.overdue {
+      color: var(--danger);
+    }
+  }
+  
+  .priority {
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    
+    &.priority-low {
+      background-color: var(--bg-accent);
+      color: var(--text-secondary);
+    }
+    
+    &.priority-medium {
+      background-color: rgba(255, 193, 7, 0.2);
+      color: var(--warning);
+    }
+    
+    &.priority-high {
+      background-color: rgba(220, 53, 69, 0.2);
+      color: var(--danger);
+    }
+    
+    &.priority-urgent {
+      background-color: var(--danger);
+      color: white;
+    }
+  }
+}
+
+/* Действия с задачей */
+.task-actions {
+  display: flex;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: var(--transition-base);
+  
+  .task-card:hover & {
+    opacity: 1;
+  }
+  
+  .btn-action {
+    background: none;
+    border: none;
+    padding: 0.4rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition-base);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    .action-icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+      transition: opacity var(--transition-base);
+    }
+    
+    &:hover {
+      background-color: var(--bg-accent);
+      color: var(--text-primary);
+      
+      .action-icon {
+        opacity: 1;
+      }
+    }
+    
+    // Кнопка перемещения (drag handle)
+    &.btn-move {
+      cursor: grab;
+      
+      &:hover {
+        background-color: transparent; // No background for move icon
+      }
+      
+      &:active,
+      &.dragging {
+        cursor: grabbing;
+      }
+    }
+    
+    // Drag handle стили
+    &.drag-handle {
+      .action-icon {
+        transition: all var(--transition-base);
+      }
+      
+      &:hover .action-icon {
+        transform: scale(1.1);
+      }
+    }
+    
+    // Кнопка удаления
+    &.btn-delete {
+      &:hover {
+        background-color: rgba(220, 53, 69, 0.1);
+      }
+    }
+    
+    &.btn-restore {
+      color: var(--success);
+      
+      &:hover {
+        background-color: rgba(25, 135, 84, 0.1);
+        color: var(--success);
+      }
+    }
+    
+    &.btn-permanent-delete {
+      color: var(--danger);
+      
+      &:hover {
+        background-color: rgba(220, 53, 69, 0.1);
+        color: var(--danger);
+      }
+    }
+  }
+}
+
+/* Пагинация */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  
+  .page-info {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    margin: 0 1rem;
+  }
+}
+
+/* Загрузить больше */
+.load-more-section {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  
+  .load-more-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    text-decoration: underline;
+    transition: var(--transition-base);
+    
+    &:hover {
+      color: var(--text-primary);
+    }
+  }
+}
+
+/* Адаптивность */
+
+@media (max-width: 1024px) {
+  .task-card {
+    height: 3.75rem; /* Consistent height on tablet to match search and title */
+    padding: 0 1rem; /* Reduce padding for fuller width on tablet */
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 768px) {
+  .task-card {
+    height: 3.5rem; /* Consistent height on mobile to match search and title */
+    padding: 0 0.75rem; /* Reduce padding for fuller width on mobile */
+    gap: 0.75rem;
+    box-sizing: border-box;
+  }
+  
+  .task-header {
+    gap: 0.5rem;
+    
+    .task-title {
+      font-size: var(--font-size-base);
+    }
+    
+    .btn-star {
+      font-size: 1rem;
+    }
+  }
+  
+  .task-description {
+    font-size: var(--font-size-sm);
+    margin-bottom: 0.5rem;
+  }
+  
+  .task-tags {
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+    
+    .task-tag {
+      padding: 0.2rem 0.5rem;
+      font-size: 0.75rem;
+    }
+  }
+  
+  .task-meta {
+    gap: 0.5rem;
+    
+    .due-date,
+    .priority {
+      font-size: 0.75rem;
+    }
+  }
+  
+  .task-actions {
+    gap: 0.25rem;
+    
+    .btn-action {
+      padding: 0.25rem;
+      font-size: 0.9rem;
+    }
+  }
+  
+  .pagination {
+    flex-direction: column;
+    gap: 0.75rem;
+    
+    .page-info {
+      margin: 0;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .empty-state {
+    padding: 2rem 1rem;
+    
+    .empty-icon {
+      font-size: 3rem;
+    }
+    
+    h3 {
+      font-size: 1.25rem;
+    }
+    
+    p {
+      font-size: var(--font-size-base);
+    }
+  }
+  
+  .task-card {
+    flex-direction: column;
+    gap: 1rem;
+    
+    .task-checkbox {
+      order: 2;
+      align-self: flex-start;
+    }
+    
+    .task-content {
+      order: 1;
+    }
+    
+    .task-actions {
+      order: 3;
+      align-self: flex-end;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .task-card {
+    height: 3.25rem; /* Consistent height on very small mobile to match search and title */
+    padding: 0 0.5rem; /* Minimal padding for very small screens */
+    gap: 0.5rem;
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,54 @@
+<!-- Логотип и заголовок -->
+<div class="sidebar-header">
+  <div class="logo">
+    <!-- Task Management text removed as requested -->
+  </div>
+</div>
+
+<!-- Кнопка создания новой задачи -->
+<div class="new-task-section">
+  <button class="btn-new-task" (click)="createNewTask()">
+    <span class="btn-icon">+</span>
+    <span class="btn-text">Новая задача</span>
+  </button>
+</div>
+
+<!-- Основная навигация -->
+<nav class="sidebar-nav">
+  <div class="nav-section">
+    <ul class="nav-list">
+      <li 
+        *ngFor="let item of navigationItems" 
+        class="nav-item"
+        [class.active]="item.isActive"
+        (click)="selectNavigationItem(item.id)"
+      >
+        <a class="nav-link">
+          <img [src]="item.icon" [alt]="item.label" class="nav-icon">
+          <span class="nav-text">{{ item.label }}</span>
+          <span class="nav-count" *ngIf="item.count !== undefined && item.count > 0">
+            {{ item.count }}
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Теги -->
+  <div class="nav-section">
+    <h3 class="section-title">Теги</h3>
+    <ul class="nav-list">
+      <li 
+        *ngFor="let tag of tagItems" 
+        class="nav-item tag-item"
+        [class.active]="tag.isActive"
+        (click)="selectNavigationItem(tag.id)"
+      >
+        <a class="nav-link">
+          <span class="tag-color" [style.background-color]="getTagColor(tag.id)"></span>
+          <span class="nav-text">{{ tag.label }}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
